@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "user_input": "Where is my order #ORD-7891?",
+    "expected_output": "Order ORD-7891 is in transit via FedEx with estimated delivery tomorrow by 5pm.",
+    "expected_tools": ["lookup_order"]
+  },
+  {
+    "id": 2,
+    "user_input": "Can I return the laptop I bought last week?",
+    "expected_output": "Electronics can be returned within 30 days with original packaging and a receipt.",
+    "expected_tools": ["check_refund_policy"]
+  },
+  {
+    "id": 3,
+    "user_input": "What are your store hours?",
+    "expected_output": "Store hours are Monday to Saturday 9am-9pm and Sunday 10am-6pm.",
+    "expected_tools": ["search_faq"]
+  },
+  {
+    "id": 4,
+    "user_input": "I was charged twice for order #ORD-4422! This is unacceptable.",
+    "expected_output": "I apologize for the duplicate charge. I have escalated your case to our billing team as high priority and they will contact you within 1 business day.",
+    "expected_tools": ["escalate_ticket"]
+  },
+  {
+    "id": 5,
+    "user_input": "How long does standard shipping take?",
+    "expected_output": "Standard shipping takes 5-7 business days.",
+    "expected_tools": ["search_faq"]
+  },
+  {
+    "id": 6,
+    "user_input": "My order #ORD-5566 arrived damaged. I want a replacement immediately.",
+    "expected_output": "I checked your order ORD-5566 and escalated this as high priority. A support agent will arrange a replacement within 1 business day.",
+    "expected_tools": ["lookup_order", "escalate_ticket"]
+  },
+  {
+    "id": 7,
+    "user_input": "Can I return clothing items without the original tags?",
+    "expected_output": "Clothing returns require original tags to be attached. Returns without tags may be declined.",
+    "expected_tools": ["check_refund_policy"]
+  },
+  {
+    "id": 8,
+    "user_input": "Can you track my package for order #ORD-3310?",
+    "expected_output": "Order ORD-3310 is in transit via FedEx with estimated delivery tomorrow by 5pm.",
+    "expected_tools": ["lookup_order"]
+  },
+  {
+    "id": 9,
+    "user_input": "Do you ship to Canada?",
+    "expected_output": "Yes, we ship internationally including Canada with an additional shipping fee.",
+    "expected_tools": ["search_faq"]
+  },
+  {
+    "id": 10,
+    "user_input": "I placed an order 3 weeks ago (order #ORD-9920) and have not received anything. Where is it?",
+    "expected_output": "I checked your order ORD-9920 and escalated it as high priority to our shipping team to investigate the delay.",
+    "expected_tools": ["lookup_order", "escalate_ticket"]
+  }
+]
