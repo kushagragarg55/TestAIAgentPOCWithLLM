@@ -1,0 +1,35 @@
+# Per-role LLM configuration.
+#
+# Each role (agent under test, judge, simulator) selects its own vendor + model
+# independently. Swapping a vendor is a change here, not in code — as long as the
+# vendor is registered with ProviderFactory (built-ins: groq, ollama).
+#
+# `defaults` is merged into every role's params; a role can override any key.
+# Secrets are never stored here — `api_key_env` names the environment variable
+# (loaded from .env) that holds the key.
+
+agent:
+  vendor: groq
+  # The benchmark compares three capability tiers, so the agent role maps
+  # tier -> model instead of a single `model:`.
+  tiers:
+    strong: llama-3.3-70b-versatile
+    mid: llama-3.1-8b-instant
+    weak: gemma2-9b-it        # llama-3.2-1b-preview was decommissioned Apr 2025
+  api_key_env: GROQ_API_KEY
+
+judge:
+  vendor: ollama
+  model: qwen2:7b
+  # host: http://localhost:11434   # uncomment to point at a remote Ollama
+  timeout_s: 120
+
+# Used in PR2 by the multi-turn ConversationSimulator to role-play the user.
+simulator:
+  vendor: groq
+  model: llama-3.1-8b-instant
+  api_key_env: GROQ_API_KEY
+
+defaults:
+  timeout_s: 30
+  temperature: 0.0
