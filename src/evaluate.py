@@ -22,7 +22,8 @@ from deepeval.test_case import LLMTestCase, LLMTestCaseParams, ToolCall
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from ollama_judge import OllamaJudge
+from config import EvalConfig
+from llm import DeepEvalProviderAdapter, ProviderFactory
 
 ROOT = Path(__file__).resolve().parent.parent
 TRACES_PATH = ROOT / "results" / "agent_traces.json"
@@ -30,11 +31,18 @@ RESULTS_PATH = ROOT / "results" / "eval_results.json"
 TIERS = ("strong", "mid", "weak")
 
 
-def build_metrics(judge: OllamaJudge) -> dict:
+def build_judge() -> DeepEvalProviderAdapter:
+    """Build the judge from the `judge` block of eval.yaml (any vendor)."""
+    return DeepEvalProviderAdapter(ProviderFactory.create(EvalConfig.load().judge()))
+
+
+def build_metrics(judge: DeepEvalProviderAdapter) -> dict:
     return {
         "tool_correctness": ToolCorrectnessMetric(
             threshold=0.7,
             include_reason=True,
+            # Scoring is deterministic, but include_reason=True uses this model to
+            # write the reason — omit it and DeepEval falls back to an OpenAI default.
             model=judge,
         ),
         "task_completion": GEval(
@@ -97,7 +105,7 @@ def main() -> None:
         raise SystemExit(f"{TRACES_PATH} not found. Run generate_responses.py first.")
 
     traces = json.loads(TRACES_PATH.read_text())
-    judge = OllamaJudge()
+    judge = build_judge()
     metrics = build_metrics(judge)
 
     results: list[dict] = []
